@@ -39,25 +39,25 @@ To analyze electronics retail sales data, monitor business performance, and supp
 Explore the different modules of the Electronics Sales Analytics application.
 
 ### 1. Signin Page
-![Signin Page](screenshots/signin.png)
+![Signin Page](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/signin.png)
 
 ### 2. Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/dashboard.png)
 
-### 3. Products Management
-![Products](screenshots/products.png)
+### 3. Products
+![Products](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/products.png)
 
-### 4. Sales Management
-![Sales](screenshots/sales.png)
+### 4. Sales
+![Sales](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/sales.png)
 
 ### 5. Reports
-![Reports](screenshots/reports.png)
+![Reports](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/reports.png)
 
-### 6. Customer Management
-![Customer](screenshots/customer.png)
+### 6. Customer
+![Customer](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/customer.png)
 
-### 7. Inventory Management
-![Inventory](screenshots/inventory.png)
+### 7. Inventory
+![Inventory](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/inventory.png)
 
-### 8. Offers Management
-![Offers](screenshots/offers.png)
+### 8. Offers
+![Offers](Electronics_Sales_Analytics_GitHub_Ready/Electronics_Sales_Analytics/offers.png)
