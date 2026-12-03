@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | Electronics Sales Analytics</title>
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- SIDEBAR CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sidebar.css') }}">
+
+
+    <style>
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #f4f7fb;
+
+            color: #172033;
+
+        }
+
+
+        /* =========================================
+           PAGE LAYOUT
+        ========================================= */
+
+        .page-layout {
+
+            display: flex;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+
+            flex: 1;
+
+            margin-left: 235px;
+
+            padding: 28px;
+
+            min-width: 0;
+
+        }
+
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .welcome h1 {
+
+            margin: 0;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            color: #172033;
+
+        }
+
+
+        .welcome p {
+
+            margin-top: 7px;
+
+            color: #718096;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           TOPBAR RIGHT
+        ========================================= */
+
+        .topbar-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+        }
+
+
+        .top-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: 1px solid #e1e7ef;
+
+            background: white;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            color: #475569;
+
+            position: relative;
+
+        }
+
+
+        .top-icon:hover {
+
+            background: #f8fafc;
+
+        }
+
+
+        .notification-dot {
+
+            position: absolute;
+
+            top: 8px;
+
+            right: 8px;
+
+            width: 7px;
+
+            height: 7px;
+
+            background: #ef4444;
+
+            border-radius: 50%;
+
+        }
+
+
+        .profile {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            background: white;
+
+            padding: 7px 12px 7px 7px;
+
+            border: 1px solid #e1e7ef;
+
+            border-radius: 11px;
+
+            cursor: pointer;
+
+        }
+
+
+        .profile-avatar {
+
+            width: 34px;
+
+            height: 34px;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 700;
+
+        }
+
+
+        .profile-info {
+
+            line-height: 1.2;
+
+        }
+
+
+        .profile-name {
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .profile-role {
+
+            font-size: 11px;
+
+            color: #718096;
+
+            margin-top: 3px;
+
+        }
+
+
+        /* =========================================
+           REPORT CARDS
+        ========================================= */
+
+        .report-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 24px;
+
+        }
+
+
+        .report-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            border: 1px solid #edf0f5;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.04);
+
+        }
+
+
+        .report-card-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .report-card-title {
+
+            color: #718096;
+
+            font-size: 13px;
+
+        }
+
+
+        .report-card-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eaf1ff;
+
+            color: #2563eb;
+
+        }
+
+
+        .report-card h2 {
+
+            font-size: 25px;
+
+            margin: 0;
+
+            color: #172033;
+
+        }
+
+
+        .report-card small {
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #718096;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           FILTER CARD
+        ========================================= */
+
+        .filter-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            border: 1px solid #edf0f5;
+
+            margin-bottom: 24px;
+
+        }
+
+
+        .filter-title {
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .filters {
+
+            display: flex;
+
+            align-items: end;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .filter-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+
+        }
+
+
+        .filter-group label {
+
+            font-size: 12px;
+
+            color: #64748b;
+
+            font-weight: 600;
+
+        }
+
+
+        .filter-group input,
+
+        .filter-group select {
+
+            height: 42px;
+
+            min-width: 150px;
+
+            padding: 0 12px;
+
+            border: 1px solid #d9e0ea;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+
+            color: #172033;
+
+        }
+
+
+        .filter-group input:focus,
+
+        .filter-group select:focus {
+
+            border-color: #2563eb;
+
+        }
+
+
+        .search-group {
+
+            flex: 1;
+
+            min-width: 220px;
+
+        }
+
+
+        .search-group input {
+
+            width: 100%;
+
+        }
+
+
+        .filter-btn {
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            padding: 0 18px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+        }
+
+
+        .filter-btn:hover {
+
+            background: #1d4ed8;
+
+        }
+
+
+        .reset-btn {
+
+            height: 42px;
+
+            border: 1px solid #d9e0ea;
+
+            border-radius: 8px;
+
+            padding: 0 18px;
+
+            background: white;
+
+            color: #475569;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+        }
+
+
+        .reset-btn:hover {
+
+            background: #f8fafc;
+
+        }
+
+
+        /* =========================================
+           REPORT TABLE
+        ========================================= */
+
+        .report-card-table {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            border: 1px solid #edf0f5;
+
+            box-shadow:
+                0 3px 15px rgba(0,0,0,0.04);
+
+        }
+
+
+        .table-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .table-header h2 {
+
+            font-size: 18px;
+
+            margin: 0;
+
+        }
+
+
+        .export-btn {
+
+            border: 1px solid #cbd5e1;
+
+            background: white;
+
+            color: #2563eb;
+
+            padding: 9px 15px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+        }
+
+
+        .export-btn:hover {
+
+            background: #eff6ff;
+
+        }
+
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+        }
+
+
+        .report-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 750px;
+
+        }
+
+
+        .report-table th {
+
+            background: #f7f9fc;
+
+            text-align: left;
+
+            padding: 14px;
+
+            font-size: 12px;
+
+            color: #64748b;
+
+            white-space: nowrap;
+
+        }
+
+
+        .report-table td {
+
+            padding: 15px 14px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            font-size: 14px;
+
+            white-space: nowrap;
+
+        }
+
+
+        .report-table tbody tr:hover {
+
+            background: #fafcff;
+
+        }
+
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            background: #eaf8ef;
+
+            color: #15803d;
+
+        }
+
+
+        .view-btn {
+
+            border: none;
+
+            background: #eaf1ff;
+
+            color: #2563eb;
+
+            padding: 7px 13px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+        }
+
+
+        .view-btn:hover {
+
+            background: #2563eb;
+
+            color: white;
+
+        }
+
+
+        /* =========================================
+           NO RESULT
+        ========================================= */
+
+        .no-result {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #718096;
+
+            display: none;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .report-cards {
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .main-content {
+
+                margin-left: 0;
+
+                padding: 20px;
+
+            }
+
+
+            .topbar {
+
+                align-items: flex-start;
+
+            }
+
+
+            .profile-info {
+
+                display: none;
+
+            }
+
+
+            .report-cards {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .filters {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+            }
+
+
+            .filter-group,
+
+            .search-group {
+
+                width: 100%;
+
+            }
+
+
+            .filter-group input,
+
+            .filter-group select {
+
+                width: 100%;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .main-content {
+
+                padding: 15px;
+
+            }
+
+
+            .welcome h1 {
+
+                font-size: 22px;
+
+            }
+
+
+            .welcome p {
+
+                font-size: 12px;
+
+            }
+
+
+            .topbar-right {
+
+                gap: 7px;
+
+            }
+
+
+            .top-icon {
+
+                width: 38px;
+
+                height: 38px;
+
+            }
+
+
+            .profile {
+
+                padding: 4px;
+
+            }
+
+
+            .report-card-table,
+
+            .filter-card {
+
+                padding: 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page-layout">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    {% include 'sidebar.html' %}
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <div class="topbar">
+
+
+            <div class="welcome">
+
+                <h1>
+                    Reports 📊
+                </h1>
+
+                <p>
+                    View and analyze your electronics sales reports.
+                </p>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <!-- NOTIFICATION -->
+
+                <button class="top-icon"
+                        id="notificationBtn"
+                        type="button">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+
+                <!-- PROFILE -->
+
+                <div class="profile"
+                     id="profileBtn">
+
+                    <div class="profile-avatar">
+
+                        {{ username[0]|upper if username else 'U' }}
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <div class="profile-name">
+
+                            {{ username if username else 'User' }}
+
+                        </div>
+
+                        <div class="profile-role">
+
+                            Administrator
+
+                        </div>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"
+                       style="font-size:11px;color:#718096;">
+                    </i>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             REPORT SUMMARY
+        ====================================== -->
+
+        <div class="report-cards">
+
+
+            <!-- TOTAL SALES -->
+
+            <div class="report-card">
+
+                <div class="report-card-top">
+
+                    <span class="report-card-title">
+                        Total Sales
+                    </span>
+
+                    <div class="report-card-icon">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>
+                    ₹{{ "%.2f"|format(total_sales|default(0)) }}
+                </h2>
+
+                <small>
+                    Overall sales amount
+                </small>
+
+            </div>
+
+
+
+            <!-- TOTAL ORDERS -->
+
+            <div class="report-card">
+
+                <div class="report-card-top">
+
+                    <span class="report-card-title">
+                        Total Orders
+                    </span>
+
+                    <div class="report-card-icon">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>
+                    {{ total_orders|default(0) }}
+                </h2>
+
+                <small>
+                    Total completed orders
+                </small>
+
+            </div>
+
+
+
+            <!-- TOTAL QUANTITY -->
+
+            <div class="report-card">
+
+                <div class="report-card-top">
+
+                    <span class="report-card-title">
+                        Items Sold
+                    </span>
+
+                    <div class="report-card-icon">
+
+                        <i class="fa-solid fa-box"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>
+                    {{ total_quantity|default(0) }}
+                </h2>
+
+                <small>
+                    Total products sold
+                </small>
+
+            </div>
+
+
+
+            <!-- CATEGORIES -->
+
+            <div class="report-card">
+
+                <div class="report-card-top">
+
+                    <span class="report-card-title">
+                        Categories
+                    </span>
+
+                    <div class="report-card-icon">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+                </div>
+
+                <h2>
+                    {{ category_data|length if category_data else 0 }}
+                </h2>
+
+                <small>
+                    Active sales categories
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             FILTERS
+        ====================================== -->
+
+        <div class="filter-card">
+
+
+            <div class="filter-title">
+
+                Report Filters
+
+            </div>
+
+
+
+            <div class="filters">
+
+
+                <!-- SEARCH -->
+
+                <div class="filter-group search-group">
+
+                    <label>
+                        Search
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportSearch"
+                        placeholder="Search product or category...">
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="filter-group">
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateFilter">
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div class="filter-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <select id="categoryFilter">
+
+                        <option value="">
+                            All Categories
+                        </option>
+
+                        {% if category_data %}
+
+                            {% for item in category_data %}
+
+                                <option value="{{ item.category|lower }}">
+                                    {{ item.category }}
+                                </option>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    </select>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    id="applyFilter">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    Filter
+
+                </button>
+
+
+
+                <button
+                    type="button"
+                    class="reset-btn"
+                    id="resetFilter">
+
+                    Reset
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             REPORT TABLE
+        ====================================== -->
+
+        <div class="report-card-table">
+
+
+            <div class="table-header">
+
+                <h2>
+                    Sales Report
+                </h2>
+
+
+                <button
+                    type="button"
+                    class="export-btn"
+                    onclick="window.print()">
+
+                    <i class="fa-solid fa-print"></i>
+
+                    Print Report
+
+                </button>
+
+            </div>
+
+
+
+            <div class="table-wrapper">
+
+
+                <table class="report-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Sale ID
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Quantity
+                            </th>
+
+                            <th>
+                                Total Amount
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody id="reportTableBody">
+
+
+                        {% if sales_data %}
+
+                            {% for sale in sales_data %}
+
+                            <tr>
+
+                                <td>
+                                    #{{ sale.sale_id }}
+                                </td>
+
+                                <td
+                                    data-date="{{ sale.sale_date }}">
+
+                                    {{ sale.sale_date }}
+
+                                </td>
+
+                                <td>
+                                    {{ sale.product_name }}
+                                </td>
+
+                                <td>
+                                    {{ sale.category }}
+                                </td>
+
+                                <td>
+                                    {{ sale.quantity }}
+                                </td>
+
+                                <td>
+
+                                    ₹{{ "%.2f"|format(
+                                        sale.total_amount|default(0)
+                                    ) }}
+
+                                </td>
+
+                                <td>
+
+                                    <span class="status">
+                                        Completed
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button
+                                        type="button"
+                                        class="view-btn"
+                                        onclick="viewSale('{{ sale.sale_id }}')">
+
+                                        View
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="8"
+                                    style="text-align:center;padding:30px;color:#718096;">
+
+                                    No sales data available.
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+                <div class="no-result"
+                     id="noResult">
+
+                    No matching sales found.
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================
+   SEARCH + FILTER
+========================================= */
+
+const searchInput =
+    document.getElementById("reportSearch");
+
+const dateFilter =
+    document.getElementById("dateFilter");
+
+const categoryFilter =
+    document.getElementById("categoryFilter");
+
+const applyFilter =
+    document.getElementById("applyFilter");
+
+const resetFilter =
+    document.getElementById("resetFilter");
+
+const tableRows =
+    document.querySelectorAll("#reportTableBody tr");
+
+const noResult =
+    document.getElementById("noResult");
+
+
+function filterReports() {
+
+
+    const searchValue =
+        searchInput.value.toLowerCase().trim();
+
+
+    const selectedDate =
+        dateFilter.value;
+
+
+    const selectedCategory =
+        categoryFilter.value.toLowerCase();
+
+
+    let visibleRows = 0;
+
+
+    tableRows.forEach(function(row) {
+
+
+        const rowText =
+            row.innerText.toLowerCase();
+
+
+        const dateCell =
+            row.querySelector("[data-date]");
+
+
+        const rowDate =
+            dateCell
+                ? dateCell.getAttribute("data-date")
+                : "";
+
+
+        const category =
+            row.cells[3]
+                ? row.cells[3].innerText.toLowerCase()
+                : "";
+
+
+        const searchMatch =
+            rowText.includes(searchValue);
+
+
+        const categoryMatch =
+            !selectedCategory ||
+            category === selectedCategory;
+
+
+        let dateMatch = true;
+
+
+        if (selectedDate && rowDate) {
+
+            dateMatch =
+                rowDate.includes(selectedDate);
+
+        }
+
+
+        if (
+            searchMatch &&
+            categoryMatch &&
+            dateMatch
+        ) {
+
+            row.style.display = "";
+
+            visibleRows++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+
+    if (visibleRows === 0) {
+
+        noResult.style.display = "block";
+
+    } else {
+
+        noResult.style.display = "none";
+
+    }
+
+}
+
+
+applyFilter.addEventListener(
+    "click",
+    filterReports
+);
+
+
+searchInput.addEventListener(
+    "keyup",
+    filterReports
+);
+
+
+dateFilter.addEventListener(
+    "change",
+    filterReports
+);
+
+
+categoryFilter.addEventListener(
+    "change",
+    filterReports
+);
+
+
+
+/* =========================================
+   RESET FILTER
+========================================= */
+
+resetFilter.addEventListener(
+    "click",
+    function() {
+
+        searchInput.value = "";
+
+        dateFilter.value = "";
+
+        categoryFilter.value = "";
+
+        filterReports();
+
+    }
+);
+
+
+
+/* =========================================
+   VIEW SALE
+========================================= */
+
+function viewSale(saleId) {
+
+    alert(
+        "Viewing Sale #" + saleId
+    );
+
+}
+
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+const notificationBtn =
+    document.getElementById("notificationBtn");
+
+
+notificationBtn.addEventListener(
+    "click",
+    function() {
+
+        alert(
+            "You have new notifications."
+        );
+
+    }
+);
+
+
+
+/* =========================================
+   PROFILE
+========================================= */
+
+const profileBtn =
+    document.getElementById("profileBtn");
+
+
+profileBtn.addEventListener(
+    "click",
+    function() {
+
+        window.location.href =
+            "{{ url_for('dashboard') }}";
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

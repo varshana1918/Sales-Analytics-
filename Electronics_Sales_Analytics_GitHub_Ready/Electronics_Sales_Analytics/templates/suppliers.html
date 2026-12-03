@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Suppliers | Electronics Sales Analytics</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+      
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">          
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+/* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 236px;
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .page-heading p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .notification {
+            width: 42px;
+            height: 42px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+            right: 9px;
+            top: 8px;
+        }
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 6px 12px 6px 6px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s;
+        }
+
+        .profile:hover {
+            border-color: #2563eb;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+        }
+
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 2px;
+        }
+
+        /* =========================
+           SUMMARY CARDS
+        ========================= */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .summary-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            color: #718096;
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-number {
+            font-size: 27px;
+            font-weight: 700;
+            margin-top: 13px;
+        }
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #d8e0ea;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.08);
+        }
+
+        .full-width {
+            grid-column: span 3;
+        }
+
+        .add-button {
+            margin-top: 18px;
+            height: 42px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .add-button:hover {
+            background: #1d4ed8;
+        }
+
+        .add-button i {
+            margin-right: 7px;
+        }
+
+        /* =========================
+           TABLE HEADER
+        ========================= */
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 240px;
+            height: 38px;
+            border: 1px solid #d8e0ea;
+            border-radius: 8px;
+            padding: 0 12px 0 35px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-input:focus {
+            border-color: #2563eb;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .supplier-name {
+            font-weight: 600;
+            color: #172033;
+        }
+
+        .supplier-id {
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .active-status {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .inactive-status {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty-row {
+            text-align: center;
+            padding: 45px !important;
+            color: #94a3b8;
+        }
+
+        .empty-row i {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .full-width {
+                grid-column: span 2;
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+.main {
+                margin-left: 236px;
+                padding: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Shared sidebar used by every application page -->
+{% include "sidebar.html" %}
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<div class="main">
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <div class="topbar">
+
+
+        <div class="page-heading">
+
+            <h1>
+                Suppliers
+            </h1>
+
+            <p>
+                Manage your suppliers and product sourcing.
+            </p>
+
+        </div>
+
+
+        <div class="top-right">
+
+
+            <!-- NOTIFICATION -->
+
+            <div class="notification">
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span class="notification-dot"></span>
+
+            </div>
+
+
+            <!-- =================================================
+                 PROFILE
+
+                 IMPORTANT:
+                 Previously:
+                 onclick="window.location.href='/dashboard'"
+
+                 Now:
+                 Profile itself is a link to /profile
+            ================================================== -->
+
+            <a href="/profile"
+               class="profile">
+
+
+                <div class="profile-avatar">
+
+                    {% if username %}
+
+                        {{ username[0]|upper }}
+
+                    {% else %}
+
+                        U
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <div class="profile-name">
+
+                        {% if username %}
+
+                            {{ username }}
+
+                        {% else %}
+
+                            User
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="profile-role">
+
+                        Administrator
+
+                    </div>
+
+                </div>
+
+
+                <i class="fa-solid fa-chevron-down"
+                   style="font-size:10px;color:#64748b;">
+                </i>
+
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SUMMARY CARDS
+    ====================================================== -->
+
+    <div class="summary-grid">
+
+
+        <!-- TOTAL SUPPLIERS -->
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <div class="summary-label">
+                    Total Suppliers
+                </div>
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-number">
+
+                {{ suppliers|length if suppliers else 0 }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ACTIVE SUPPLIERS -->
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <div class="summary-label">
+                    Active Suppliers
+                </div>
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-number">
+
+                {{ active_suppliers|default(0) }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PRODUCTS SUPPLIED -->
+
+        <div class="summary-card">
+
+            <div class="summary-top">
+
+                <div class="summary-label">
+                    Products Supplied
+                </div>
+
+                <div class="summary-icon">
+
+                    <i class="fa-solid fa-boxes-stacked"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-number">
+
+                {{ total_products_supplied|default(0) }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ADD SUPPLIER
+    ====================================================== -->
+
+    <div class="card">
+
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-plus-circle"
+               style="color:#2563eb;margin-right:7px;">
+            </i>
+
+            Add New Supplier
+
+        </div>
+
+
+        <form action="/add_supplier"
+              method="POST">
+
+
+            <div class="form-grid">
+
+
+                <!-- SUPPLIER NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Supplier Name *
+                    </label>
+
+                    <input type="text"
+                           name="supplier_name"
+                           placeholder="Enter supplier name"
+                           required>
+
+                </div>
+
+
+
+                <!-- CONTACT PERSON -->
+
+                <div class="form-group">
+
+                    <label>
+                        Contact Person
+                    </label>
+
+                    <input type="text"
+                           name="contact_person"
+                           placeholder="Enter contact person">
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Phone
+                    </label>
+
+                    <input type="text"
+                           name="phone"
+                           placeholder="Enter phone number">
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter email address">
+
+                </div>
+
+
+
+                <!-- PRODUCTS SUPPLIED -->
+
+                <div class="form-group">
+
+                    <label>
+                        Products Supplied
+                    </label>
+
+                    <input type="number"
+                           name="products_supplied"
+                           value="0"
+                           min="0"
+                           placeholder="0">
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group full-width">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <input type="text"
+                           name="address"
+                           placeholder="Enter supplier address">
+
+                </div>
+
+
+            </div>
+
+
+            <button type="submit"
+                    class="add-button">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Supplier
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SUPPLIER LIST
+    ====================================================== -->
+
+    <div class="card">
+
+
+        <div class="table-header">
+
+
+            <div class="card-title"
+                 style="margin:0;">
+
+                <i class="fa-solid fa-list"
+                   style="color:#2563eb;margin-right:7px;">
+                </i>
+
+                Supplier List
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       id="supplierSearch"
+                       class="search-input"
+                       placeholder="Search suppliers...">
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            SUPPLIER
+                        </th>
+
+                        <th>
+                            CONTACT PERSON
+                        </th>
+
+                        <th>
+                            EMAIL
+                        </th>
+
+                        <th>
+                            PHONE
+                        </th>
+
+                        <th>
+                            PRODUCTS
+                        </th>
+
+                        <th>
+                            STATUS
+                        </th>
+
+                        <th>
+                            ADDRESS
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+
+                <tbody id="supplierTable">
+
+
+                {% if suppliers %}
+
+
+                    {% for supplier in suppliers %}
+
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td class="supplier-id">
+
+                            #{{ supplier.supplier_id }}
+
+                        </td>
+
+
+                        <!-- SUPPLIER -->
+
+                        <td class="supplier-name">
+
+                            {{ supplier.supplier_name }}
+
+                        </td>
+
+
+                        <!-- CONTACT -->
+
+                        <td>
+
+                            {{ supplier.contact_person or '-' }}
+
+                        </td>
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            {{ supplier.email or '-' }}
+
+                        </td>
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+                            {{ supplier.phone or '-' }}
+
+                        </td>
+
+
+                        <!-- PRODUCTS -->
+
+                        <td>
+
+                            {{ supplier.products_supplied or 0 }}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if supplier.status == 'Active' %}
+
+                                <span class="status active-status">
+
+                                    Active
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="status inactive-status">
+
+                                    {{ supplier.status or 'Inactive' }}
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- ADDRESS -->
+
+                        <td>
+
+                            {{ supplier.address or '-' }}
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <tr>
+
+                        <td colspan="8"
+                            class="empty-row">
+
+                            <i class="fa-solid fa-truck-field"></i>
+
+                            No suppliers found.
+
+                        </td>
+
+                    </tr>
+
+
+                {% endif %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     SEARCH SCRIPT
+========================================================= -->
+
+<script>
+
+    const searchInput =
+        document.getElementById("supplierSearch");
+
+    const table =
+        document.getElementById("supplierTable");
+
+
+    if (searchInput && table) {
+
+        searchInput.addEventListener(
+            "keyup",
+            function () {
+
+                const searchValue =
+                    this.value.toLowerCase().trim();
+
+
+                const rows =
+                    table.querySelectorAll("tr");
+
+
+                rows.forEach(function (row) {
+
+                    const rowText =
+                        row.innerText.toLowerCase();
+
+
+                    if (rowText.includes(searchValue)) {
+
+                        row.style.display = "";
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+            }
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Offers | Electronics Sales Analytics</title>
+
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/sidebar.css') }}">
+
+
+    <style>
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+
+        /* =========================================
+           PAGE LAYOUT
+        ========================================= */
+
+        .page-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        .main-content {
+            flex: 1;
+            margin-left: 235px;
+            padding: 28px;
+            min-width: 0;
+        }
+
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #172033;
+        }
+
+        .welcome p {
+            margin-top: 7px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           TOPBAR RIGHT
+        ========================================= */
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .top-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #e1e7ef;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #475569;
+            position: relative;
+        }
+
+        .top-icon:hover {
+            background: #f8fafc;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+        }
+
+
+        /* =========================================
+           PROFILE
+        ========================================= */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 7px 12px 7px 7px;
+            border: 1px solid #e1e7ef;
+            border-radius: 11px;
+            cursor: pointer;
+        }
+
+        .profile-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .profile-info {
+            line-height: 1.2;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 3px;
+        }
+
+
+        /* =========================================
+           FESTIVAL BANNER
+        ========================================= */
+
+        .banner-section {
+            margin-bottom: 28px;
+        }
+
+        .banner-slider {
+            position: relative;
+            width: 100%;
+            height: 330px;
+            overflow: hidden;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .banner-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .festival-banner {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 45px 55px;
+        }
+
+
+        /* =========================================
+           BANNER BACKGROUNDS
+        ========================================= */
+
+        .diwali {
+            background:
+                linear-gradient(
+                    120deg,
+                    #7c2d12,
+                    #ea580c,
+                    #f59e0b
+                );
+        }
+
+        .pongal {
+            background:
+                linear-gradient(
+                    120deg,
+                    #166534,
+                    #16a34a,
+                    #f59e0b
+                );
+        }
+
+        .christmas {
+            background:
+                linear-gradient(
+                    120deg,
+                    #7f1d1d,
+                    #dc2626,
+                    #15803d
+                );
+        }
+
+        .newyear {
+            background:
+                linear-gradient(
+                    120deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
+
+        .eid {
+            background:
+                linear-gradient(
+                    120deg,
+                    #064e3b,
+                    #059669,
+                    #14b8a6
+                );
+        }
+
+        .independence {
+            background:
+                linear-gradient(
+                    120deg,
+                    #9a3412,
+                    #f97316,
+                    #15803d
+                );
+        }
+
+
+        /* =========================================
+           DECORATION
+        ========================================= */
+
+        .banner-decoration {
+            position: absolute;
+            right: 45px;
+            bottom: -30px;
+            font-size: 170px;
+            opacity: 0.16;
+        }
+
+
+        /* =========================================
+           BANNER CONTENT
+        ========================================= */
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .festival-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .banner-content h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .banner-content h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .banner-content p {
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 580px;
+            color: rgba(255,255,255,0.92);
+        }
+
+        .offer-price {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .discount {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .validity {
+            font-size: 12px;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 7px;
+        }
+
+
+        /* =========================================
+           BANNER BUTTON
+        ========================================= */
+
+        .banner-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: white;
+            color: #1e293b;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .banner-btn:hover {
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           SLIDER BUTTONS
+        ========================================= */
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.20);
+            color: white;
+            cursor: pointer;
+            z-index: 5;
+            font-size: 16px;
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-btn:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        .prev-btn {
+            left: 18px;
+        }
+
+        .next-btn {
+            right: 18px;
+        }
+
+
+        /* =========================================
+           SLIDER DOTS
+        ========================================= */
+
+        .slider-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 7px;
+            z-index: 5;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.45);
+            cursor: pointer;
+        }
+
+        .slider-dot.active {
+            width: 24px;
+            border-radius: 10px;
+            background: white;
+        }
+
+
+        /* =========================================
+           SECTION TITLE
+        ========================================= */
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+        }
+
+        .section-header p {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+
+        /* =========================================
+           OFFER CARDS
+        ========================================= */
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .offer-card {
+            background: white;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .offer-card-top {
+            padding: 20px;
+            color: white;
+        }
+
+        .offer-card-top h3 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .offer-card-top p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .offer-card-body {
+            padding: 20px;
+        }
+
+        .offer-discount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .offer-card-body p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .offer-details {
+            margin-top: 15px;
+            padding-top: 14px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-size: 12px;
+        }
+
+        .detail-label {
+            color: #94a3b8;
+        }
+
+        .detail-value {
+            color: #172033;
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           CARD COLORS
+        ========================================= */
+
+        .card-diwali {
+            background: linear-gradient(120deg,#ea580c,#f59e0b);
+        }
+
+        .card-pongal {
+            background: linear-gradient(120deg,#15803d,#22c55e);
+        }
+
+        .card-christmas {
+            background: linear-gradient(120deg,#dc2626,#15803d);
+        }
+
+        .card-newyear {
+            background: linear-gradient(120deg,#4338ca,#7c3aed);
+        }
+
+        .card-eid {
+            background: linear-gradient(120deg,#047857,#14b8a6);
+        }
+
+        .card-independence {
+            background: linear-gradient(120deg,#ea580c,#16a34a);
+        }
+
+
+        /* =========================================
+           SPECIAL OFFER SECTION
+        ========================================= */
+
+        .special-section {
+            margin-top: 30px;
+        }
+
+        .special-box {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #edf0f5;
+            padding: 22px;
+        }
+
+        .special-box h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .special-box p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .special-list {
+            display: grid;
+            grid-template-columns:
+                repeat(3, minmax(0,1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .special-item {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .special-item i {
+            color: #2563eb;
+            margin-right: 7px;
+        }
+
+        .special-item strong {
+            font-size: 13px;
+        }
+
+        .special-item span {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .offers-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0,1fr));
+            }
+
+            .special-list {
+                grid-template-columns:
+                    repeat(2, minmax(0,1fr));
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .banner-slider {
+                height: 360px;
+            }
+
+            .festival-banner {
+                padding: 35px 30px;
+            }
+
+            .banner-content h2 {
+                font-size: 30px;
+            }
+
+            .banner-content h3 {
+                font-size: 19px;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .special-list {
+                grid-template-columns: 1fr;
+            }
+
+            .banner-decoration {
+                font-size: 120px;
+                right: 15px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .welcome p {
+                font-size: 12px;
+            }
+
+            .topbar-right {
+                gap: 7px;
+            }
+
+            .top-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            .profile {
+                padding: 4px;
+            }
+
+            .banner-slider {
+                height: 400px;
+            }
+
+            .festival-banner {
+                padding: 30px 25px;
+            }
+
+            .banner-content h2 {
+                font-size: 27px;
+            }
+
+            .banner-content h3 {
+                font-size: 17px;
+            }
+
+            .discount {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page-layout">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    {% include 'sidebar.html' %}
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <div class="topbar">
+
+            <div class="welcome">
+
+                <h1>
+                    Offers 🎉
+                </h1>
+
+                <p>
+                    Explore our latest festival offers and special deals.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <!-- NOTIFICATION -->
+
+                <button class="top-icon"
+                        id="notificationBtn"
+                        type="button">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <!-- PROFILE -->
+
+                <div class="profile"
+                     id="profileBtn">
+
+                    <div class="profile-avatar">
+
+                        {{ username[0]|upper if username else 'U' }}
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <div class="profile-name">
+
+                            {{ username if username else 'User' }}
+
+                        </div>
+
+                        <div class="profile-role">
+
+                            Administrator
+
+                        </div>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"
+                       style="font-size:11px;color:#718096;">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             FESTIVAL BANNER SLIDER
+        ====================================== -->
+
+        <section class="banner-section">
+
+
+            <div class="banner-slider"
+                 id="bannerSlider">
+
+
+                <div class="banner-track"
+                     id="bannerTrack">
+
+
+                    <!-- =================================
+                         DIWALI
+                    ================================== -->
+
+                    <div class="festival-banner diwali">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🪔 FESTIVAL SPECIAL
+                            </span>
+
+                            <h2>
+                                Diwali Dhamaka Sale
+                            </h2>
+
+                            <h3>
+                                Light up your home with amazing deals!
+                            </h3>
+
+                            <p>
+                                Celebrate Diwali with exciting discounts
+                                on televisions, refrigerators, washing
+                                machines, laptops, mobiles and other
+                                electronics.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 40% OFF
+                                </span>
+
+                                <span class="validity">
+                                    Limited Time Offer
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                Shop Diwali Offers
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🪔
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         PONGAL
+                    ================================== -->
+
+                    <div class="festival-banner pongal">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🌾 FESTIVAL SPECIAL
+                            </span>
+
+                            <h2>
+                                Pongal Mega Sale
+                            </h2>
+
+                            <h3>
+                                New year, new appliances, new savings!
+                            </h3>
+
+                            <p>
+                                Make your Pongal celebrations special with
+                                exclusive offers on home appliances,
+                                kitchen electronics and smart devices.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 35% OFF
+                                </span>
+
+                                <span class="validity">
+                                    Festival Offer
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                Explore Pongal Deals
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🌾
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         CHRISTMAS
+                    ================================== -->
+
+                    <div class="festival-banner christmas">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🎄 CHRISTMAS SPECIAL
+                            </span>
+
+                            <h2>
+                                Christmas Sale
+                            </h2>
+
+                            <h3>
+                                Give your home the gift of technology!
+                            </h3>
+
+                            <p>
+                                Enjoy festive savings on smart TVs,
+                                headphones, laptops, mobiles and
+                                home appliances this Christmas.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 30% OFF
+                                </span>
+
+                                <span class="validity">
+                                    Christmas Deals
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                View Christmas Deals
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🎄
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         NEW YEAR
+                    ================================== -->
+
+                    <div class="festival-banner newyear">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🎆 NEW YEAR SPECIAL
+                            </span>
+
+                            <h2>
+                                New Year Mega Deals
+                            </h2>
+
+                            <h3>
+                                Start the year with smart savings!
+                            </h3>
+
+                            <p>
+                                Upgrade your electronics with exciting
+                                New Year offers on mobiles, laptops,
+                                televisions and smart home products.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 45% OFF
+                                </span>
+
+                                <span class="validity">
+                                    New Year Offer
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                Shop New Year Deals
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🎆
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         EID
+                    ================================== -->
+
+                    <div class="festival-banner eid">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🌙 FESTIVAL SPECIAL
+                            </span>
+
+                            <h2>
+                                Eid Special Sale
+                            </h2>
+
+                            <h3>
+                                Celebrate Eid with wonderful savings!
+                            </h3>
+
+                            <p>
+                                Discover special Eid discounts on
+                                electronics, home appliances and
+                                smart devices for your family.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 30% OFF
+                                </span>
+
+                                <span class="validity">
+                                    Eid Special
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                Explore Eid Offers
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🌙
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         INDEPENDENCE DAY
+                    ================================== -->
+
+                    <div class="festival-banner independence">
+
+                        <div class="banner-content">
+
+                            <span class="festival-tag">
+                                🇮🇳 SPECIAL SALE
+                            </span>
+
+                            <h2>
+                                Independence Day Sale
+                            </h2>
+
+                            <h3>
+                                Freedom to choose, freedom to save!
+                            </h3>
+
+                            <p>
+                                Celebrate Independence Day with special
+                                discounts on electronics, mobiles,
+                                laptops and home appliances.
+                            </p>
+
+                            <div class="offer-price">
+
+                                <span class="discount">
+                                    UP TO 25% OFF
+                                </span>
+
+                                <span class="validity">
+                                    Independence Offers
+                                </span>
+
+                            </div>
+
+                            <button class="banner-btn"
+                                    onclick="scrollToOffers()">
+
+                                View Independence Deals
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="banner-decoration">
+                            🇮🇳
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PREVIOUS -->
+
+                <button class="slider-btn prev-btn"
+                        id="prevBtn"
+                        type="button">
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </button>
+
+
+                <!-- NEXT -->
+
+                <button class="slider-btn next-btn"
+                        id="nextBtn"
+                        type="button">
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <!-- DOTS -->
+
+                <div class="slider-dots"
+                     id="sliderDots">
+
+                    <button class="slider-dot active"
+                            data-slide="0">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="1">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="2">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="3">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="4">
+                    </button>
+
+                    <button class="slider-dot"
+                            data-slide="5">
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FESTIVAL OFFERS
+        ====================================== -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Festival Offers
+                </h2>
+
+                <p>
+                    Choose from our latest festival sales and exclusive deals.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <section class="offers-grid"
+                 id="offersSection">
+
+
+            <!-- DIWALI -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-diwali">
+
+                    <h3>
+                        🪔 Diwali Dhamaka
+                    </h3>
+
+                    <p>
+                        Festival of Lights Special
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 40% OFF
+                    </div>
+
+                    <p>
+                        Get exciting discounts on TVs, refrigerators,
+                        washing machines, mobiles and other electronics.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 40%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                All Electronics
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PONGAL -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-pongal">
+
+                    <h3>
+                        🌾 Pongal Mega Sale
+                    </h3>
+
+                    <p>
+                        Harvest Festival Special
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 35% OFF
+                    </div>
+
+                    <p>
+                        Special savings on kitchen appliances,
+                        refrigerators, washing machines and smart devices.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 35%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                Home Appliances
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CHRISTMAS -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-christmas">
+
+                    <h3>
+                        🎄 Christmas Sale
+                    </h3>
+
+                    <p>
+                        Christmas Special Deals
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 30% OFF
+                    </div>
+
+                    <p>
+                        Enjoy Christmas savings on smart TVs,
+                        laptops, headphones and home electronics.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 30%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                Electronics
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- NEW YEAR -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-newyear">
+
+                    <h3>
+                        🎆 New Year Mega Deals
+                    </h3>
+
+                    <p>
+                        Start the Year with Savings
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 45% OFF
+                    </div>
+
+                    <p>
+                        Upgrade your devices with special discounts
+                        on mobiles, laptops, TVs and smart home products.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 45%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                Smart Devices
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EID -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-eid">
+
+                    <h3>
+                        🌙 Eid Special Sale
+                    </h3>
+
+                    <p>
+                        Celebrate with Great Deals
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 30% OFF
+                    </div>
+
+                    <p>
+                        Special Eid offers on home appliances,
+                        electronics and smart devices.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 30%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                Electronics
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- INDEPENDENCE DAY -->
+
+            <div class="offer-card">
+
+                <div class="offer-card-top card-independence">
+
+                    <h3>
+                        🇮🇳 Independence Day
+                    </h3>
+
+                    <p>
+                        Freedom Sale Special
+                    </p>
+
+                </div>
+
+                <div class="offer-card-body">
+
+                    <div class="offer-discount">
+                        Up to 25% OFF
+                    </div>
+
+                    <p>
+                        Celebrate India's Independence with special
+                        deals on mobiles, laptops and appliances.
+                    </p>
+
+                    <div class="offer-details">
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Offer
+                            </span>
+
+                            <span class="detail-value">
+                                Up to 25%
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Category
+                            </span>
+
+                            <span class="detail-value">
+                                All Electronics
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span class="detail-label">
+                                Status
+                            </span>
+
+                            <span class="detail-value">
+                                Active
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             WHY SHOP FESTIVAL SALES
+        ====================================== -->
+
+        <section class="special-section">
+
+            <div class="special-box">
+
+                <h2>
+                    Why Shop During Festival Sales?
+                </h2>
+
+                <p>
+                    Enjoy special festival pricing, exciting discounts
+                    and great deals across our electronics collection.
+                </p>
+
+
+                <div class="special-list">
+
+                    <div class="special-item">
+
+                        <strong>
+                            <i class="fa-solid fa-percent"></i>
+                            Special Discounts
+                        </strong>
+
+                        <span>
+                            Enjoy festival-exclusive discounts on selected products.
+                        </span>
+
+                    </div>
+
+
+                    <div class="special-item">
+
+                        <strong>
+                            <i class="fa-solid fa-gift"></i>
+                            Special Deals
+                        </strong>
+
+                        <span>
+                            Get attractive deals across multiple electronics categories.
+                        </span>
+
+                    </div>
+
+
+                    <div class="special-item">
+
+                        <strong>
+                            <i class="fa-solid fa-bolt"></i>
+                            Limited Time
+                        </strong>
+
+                        <span>
+                            Festival offers are available for a limited period.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+    /* =========================================
+       FESTIVAL SLIDER
+    ========================================= */
+
+    const track =
+        document.getElementById("bannerTrack");
+
+    const slides =
+        document.querySelectorAll(".festival-banner");
+
+    const dots =
+        document.querySelectorAll(".slider-dot");
+
+    const prevBtn =
+        document.getElementById("prevBtn");
+
+    const nextBtn =
+        document.getElementById("nextBtn");
+
+    let currentSlide = 0;
+
+    let autoSlide;
+
+
+    function showSlide(index) {
+
+        if (index >= slides.length) {
+            currentSlide = 0;
+        }
+
+        else if (index < 0) {
+            currentSlide = slides.length - 1;
+        }
+
+        else {
+            currentSlide = index;
+        }
+
+
+        track.style.transform =
+            "translateX(-" +
+            (currentSlide * 100) +
+            "%)";
+
+
+        dots.forEach(function(dot, index) {
+
+            dot.classList.toggle(
+                "active",
+                index === currentSlide
+            );
+
+        });
+
+    }
+
+
+    function nextSlide() {
+
+        showSlide(currentSlide + 1);
+
+    }
+
+
+    function previousSlide() {
+
+        showSlide(currentSlide - 1);
+
+    }
+
+
+    nextBtn.addEventListener(
+        "click",
+        function() {
+
+            nextSlide();
+
+            restartAutoSlide();
+
+        }
+    );
+
+
+    prevBtn.addEventListener(
+        "click",
+        function() {
+
+            previousSlide();
+
+            restartAutoSlide();
+
+        }
+    );
+
+
+    dots.forEach(function(dot) {
+
+        dot.addEventListener(
+            "click",
+            function() {
+
+                const slideIndex =
+                    parseInt(
+                        this.getAttribute("data-slide")
+                    );
+
+                showSlide(slideIndex);
+
+                restartAutoSlide();
+
+            }
+        );
+
+    });
+
+
+    /* =========================================
+       AUTO SLIDE
+    ========================================= */
+
+    function startAutoSlide() {
+
+        autoSlide =
+            setInterval(
+                function() {
+
+                    nextSlide();
+
+                },
+                4500
+            );
+
+    }
+
+
+    function restartAutoSlide() {
+
+        clearInterval(autoSlide);
+
+        startAutoSlide();
+
+    }
+
+
+    startAutoSlide();
+
+
+
+    /* =========================================
+       PAUSE ON MOUSE HOVER
+    ========================================= */
+
+    const bannerSlider =
+        document.getElementById("bannerSlider");
+
+
+    bannerSlider.addEventListener(
+        "mouseenter",
+        function() {
+
+            clearInterval(autoSlide);
+
+        }
+    );
+
+
+    bannerSlider.addEventListener(
+        "mouseleave",
+        function() {
+
+            startAutoSlide();
+
+        }
+    );
+
+
+
+    /* =========================================
+       SCROLL TO OFFERS
+    ========================================= */
+
+    function scrollToOffers() {
+
+        document.getElementById(
+            "offersSection"
+        ).scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+
+    /* =========================================
+       NOTIFICATION
+    ========================================= */
+
+    const notificationBtn =
+        document.getElementById("notificationBtn");
+
+
+    notificationBtn.addEventListener(
+        "click",
+        function() {
+
+            alert(
+                "You have new festival offers and notifications."
+            );
+
+        }
+    );
+
+
+
+    /* =========================================
+       PROFILE
+    ========================================= */
+
+    const profileBtn =
+        document.getElementById("profileBtn");
+
+
+    profileBtn.addEventListener(
+        "click",
+        function() {
+
+            window.location.href =
+                "{{ url_for('dashboard') }}";
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

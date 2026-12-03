@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electronics Sales Analytics | Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- LEFT PANEL -->
+    <section class="left-panel">
+
+        <div class="tech-background"></div>
+
+        <!-- Analytics Illustration -->
+        <div class="illustration">
+
+            <div class="monitor">
+                <div class="chart">
+                    <span class="bar bar1"></span>
+                    <span class="bar bar2"></span>
+                    <span class="bar bar3"></span>
+                    <span class="bar bar4"></span>
+                </div>
+
+                <div class="chart-line"></div>
+            </div>
+
+            <div class="device laptop"></div>
+            <div class="device mobile"></div>
+
+        </div>
+
+        <div class="brand-content">
+
+            <h1>
+                Electronics<br>
+                <span>Sales</span><br>
+                Analytics
+            </h1>
+
+            <div class="blue-line"></div>
+
+            <p>
+                Sales Analytics &<br>
+                Forecasting System
+            </p>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">▥</div>
+                <span>Track Sales Performance</span>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">↗</div>
+                <span>Analyze Trends</span>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">◔</div>
+                <span>Forecast Future Sales</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN PANEL -->
+    <section class="right-panel">
+
+        <div class="login-card">
+
+            <!-- LOGO -->
+            <div class="logo">
+
+                <svg viewBox="0 0 120 120"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <circle
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        fill="none"
+                        stroke="#1769e0"
+                        stroke-width="7"
+                        stroke-dasharray="200 100"/>
+
+                    <rect
+                        x="40"
+                        y="65"
+                        width="10"
+                        height="25"
+                        rx="2"
+                        fill="#1769e0"/>
+
+                    <rect
+                        x="56"
+                        y="52"
+                        width="10"
+                        height="38"
+                        rx="2"
+                        fill="#2487ef"/>
+
+                    <rect
+                        x="72"
+                        y="38"
+                        width="10"
+                        height="52"
+                        rx="2"
+                        fill="#0f5dcc"/>
+
+                    <path
+                        d="M40 57 L55 46 L68 49 L88 29"
+                        fill="none"
+                        stroke="#172b4d"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+
+                    <path
+                        d="M80 29 H88 V37"
+                        fill="none"
+                        stroke="#172b4d"
+                        stroke-width="5"
+                        stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+
+            <!-- TITLE -->
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Sign in to continue to Electronics Sales Analytics
+            </p>
+
+
+            <!-- LOGIN FORM -->
+            <form action="/login" method="POST">
+                {% if error %}
+                  <div class="login-error">
+                    {{ error }}
+                      </div>
+                {% endif %}
+
+                <!-- USERNAME -->
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <span class="input-icon">▣</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show password">
+                            ◉
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            name="remember">
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a href="{{ url_for('forgot_password') }}">
+                    Forgot Password?
+                    </a>
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+        
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    <span class="login-button-icon">→</span>
+
+                    Login
+
+                </button>
+    <div class="or-divider">
+    <span>OR</span>
+    </div>
+
+<div class="google-login">
+
+    <button type="button" class="google-button">
+
+        <img
+            class="google-icon"
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+        >
+
+        <span>Sign in with Google</span>
+
+    </button>
+
+</div>
+
+            </form>
+
+
+            <!-- DIVIDER -->
+            <div class="divider">
+
+                <span></span>
+                <p>OR</p>
+                <span></span>
+
+            </div>
+
+
+            <!-- ADMIN BUTTON -->
+            <a href="{{ url_for('admin') }}" class="admin-button">
+
+            <span>◈</span>
+
+             Login as Admin
+
+            </a>
+            <!-- SIGN UP LINK -->
+
+<div class="signup-link">
+
+    Don't have an account?
+
+    <a href="/register">
+        Sign Up
+    </a>
+
+</div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+function togglePassword() {
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".password-toggle");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.textContent = "◉";
+
+    } else {
+
+        password.type = "password";
+        button.textContent = "◉";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

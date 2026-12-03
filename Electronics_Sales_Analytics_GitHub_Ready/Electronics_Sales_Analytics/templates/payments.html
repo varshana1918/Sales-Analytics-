@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments | Electronics Sales Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{box-sizing:border-box} .payments-page{padding-bottom:30px;color:#172033}
+    .payments-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+    .summary-card{background:#fff;border:1px solid #edf0f6;border-radius:16px;padding:21px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(30,50,90,.05)}
+    .summary-card p{margin:0 0 9px;color:#7b8499;font-size:13px}.summary-card h2{margin:0;font-size:25px;color:#172033}.summary-icon{width:46px;height:46px;border-radius:13px;background:#eaf1ff;color:#2563eb;display:grid;place-items:center;font-size:18px}
+    .payments-panel{background:#fff;border:1px solid #edf0f6;border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(30,50,90,.05)}
+    .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.panel-heading h2{font-size:18px;margin:0 0 5px}.panel-heading p{margin:0;color:#7b8499;font-size:12px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search-field{flex:1;min-width:210px;display:flex;align-items:center;gap:9px;border:1px solid #e4e9f2;border-radius:10px;padding:0 12px;height:42px;color:#7b8499}.search-field input{border:0;outline:0;width:100%;background:transparent;color:#172033}.filters select{height:42px;border:1px solid #e4e9f2;border-radius:10px;padding:0 12px;background:white;color:#172033}
+    .table-wrap{overflow-x:auto}.payments-table{width:100%;min-width:790px;border-collapse:collapse}.payments-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7b8499;background:#f8faff;padding:13px 12px;white-space:nowrap}.payments-table td{padding:15px 12px;border-bottom:1px solid #eef1f6;font-size:13px;white-space:nowrap}.payments-table tr:last-child td{border-bottom:0}.payment-id{font-weight:700;color:#2563eb}.amount{font-weight:700}.status{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:6px 10px;background:#eaf8ef;color:#16834a;font-size:11px;font-weight:700}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.empty-state{text-align:center;padding:45px 10px;color:#7b8499;display:none}.empty-state i{font-size:27px;margin-bottom:12px;display:block}.note{font-size:12px;color:#7b8499;margin-top:16px;line-height:1.6}
+    .top-actions{display:flex;align-items:center;gap:14px}
+    .notification-wrap{position:relative}
+    .notification-button{width:42px;height:42px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#475569;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;font-size:17px}
+    .notification-dot{position:absolute;width:7px;height:7px;background:#ef4444;border-radius:50%;right:9px;top:8px}
+    .notification-panel{position:absolute;right:0;top:50px;width:290px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 35px rgba(15,23,42,.14);padding:16px;z-index:1000;display:none;color:#172033}
+    .notification-panel.open{display:block}.notification-panel h3{font-size:15px;margin:0 0 8px}.notification-panel p{font-size:12px;line-height:1.6;color:#64748b;margin:0 0 12px}
+    .notification-panel button{border:0;border-radius:8px;background:#2563eb;color:white;padding:8px 11px;cursor:pointer;font-size:12px}
+    .profile-link{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:6px 12px 6px 6px;text-decoration:none;color:inherit;transition:.2s}
+    .profile-link:hover{border-color:#2563eb;box-shadow:0 3px 10px rgba(37,99,235,.08)}
+    .profile-avatar{width:36px;height:36px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+    .profile-name{font-size:13px;font-weight:600}.profile-role{font-size:11px;color:#718096;margin-top:2px}
+    @media(max-width:900px){.payments-summary{grid-template-columns:1fr 1fr}}@media(max-width:600px){.payments-summary{grid-template-columns:1fr}.payments-panel{padding:15px}.panel-heading{align-items:flex-start;flex-direction:column}.profile-name-wrap{display:none}.notification-panel{right:-70px;width:min(290px,calc(100vw - 35px))}}
+  </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+  {% include "sidebar.html" %}
+  <main class="main-content payments-page">
+    <div class="topbar">
+      <div class="welcome"><h1>Payments</h1><p>Review recorded sales amounts and transaction history.</p></div>
+      <div class="top-actions">
+        <div class="notification-wrap">
+          <button class="notification-button" id="notificationButton" type="button" aria-label="Open notifications" aria-expanded="false">
+            <i class="fa-regular fa-bell"></i><span class="notification-dot" id="notificationDot"></span>
+          </button>
+          <div class="notification-panel" id="notificationPanel" role="dialog" aria-label="Notifications">
+            <h3>Notifications</h3>
+            <p id="notificationMessage">You're all caught up. Payment analytics are based on sales records in your database.</p>
+            <button type="button" id="dismissNotification">Mark as read</button>
+          </div>
+        </div>
+        <a href="{{ url_for('profile') }}" class="profile-link" aria-label="Open profile">
+          <span class="profile-avatar">{{ username[0]|upper if username else 'U' }}</span>
+          <span class="profile-name-wrap"><span class="profile-name">{{ username or 'User' }}</span><br><span class="profile-role">Administrator</span></span>
+        </a>
+      </div>
+    </div>
+
+    <section class="payments-summary">
+      <div class="summary-card"><div><p>Total Records</p><h2>{{ total_records }}</h2></div><div class="summary-icon"><i class="fa-solid fa-receipt"></i></div></div>
+      <div class="summary-card"><div><p>Total Recorded Amount</p><h2>₹{{ "{:,.2f}".format(total_amount) }}</h2></div><div class="summary-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div></div>
+      <div class="summary-card"><div><p>Today's Amount</p><h2>₹{{ "{:,.2f}".format(today_amount) }}</h2></div><div class="summary-icon"><i class="fa-solid fa-calendar-day"></i></div></div>
+    </section>
+
+    <section class="payments-panel">
+      <div class="panel-heading"><div><h2>Payment Records</h2><p>Amounts are read from the existing sales records.</p></div></div>
+      <div class="filters">
+        <label class="search-field"><i class="fa-solid fa-magnifying-glass"></i><input id="paymentSearch" type="search" placeholder="Search payment ID, product or category..."></label>
+        <select id="dateFilter" aria-label="Filter by date"><option value="all">All dates</option><option value="today">Today</option></select>
+      </div>
+      <div class="table-wrap">
+        <table class="payments-table" id="paymentsTable">
+          <thead><tr><th>Payment ID</th><th>Order / Sale ID</th><th>Product</th><th>Category</th><th>Quantity</th><th>Amount</th><th>Date</th><th>Record</th></tr></thead>
+          <tbody>
+          {% for payment in payments %}
+            <tr data-search="{{ payment.payment_id }} {{ payment.order_id }} {{ payment.product_name or '' }} {{ payment.category or '' }}" data-date="{{ payment.payment_date.strftime('%Y-%m-%d') if payment.payment_date else '' }}">
+              <td class="payment-id">PAY-{{ "%04d"|format(payment.payment_id) }}</td>
+              <td>#{{ payment.order_id }}</td><td>{{ payment.product_name or 'Unknown product' }}</td><td>{{ payment.category or '—' }}</td><td>{{ payment.quantity }}</td><td class="amount">₹{{ "{:,.2f}".format(payment.amount) }}</td><td>{{ payment.payment_date_display }}</td><td><span class="status">Recorded</span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState"><i class="fa-regular fa-folder-open"></i>No matching records found.</div>
+      </div>
+      <p class="note"><i class="fa-solid fa-circle-info"></i> This is an analytics page only. It does not accept payments or store card/UPI details. Your current database uses the <strong>sales</strong> table, so “Recorded” means a sales record exists; it does not verify whether a payment was completed.</p>
+    </section>
+  </main>
+</div>
+<script>
+  const searchInput = document.getElementById('paymentSearch');
+  const dateFilter = document.getElementById('dateFilter');
+  const rows = Array.from(document.querySelectorAll('#paymentsTable tbody tr'));
+  const emptyState = document.getElementById('emptyState');
+  const today = new Date();
+  const localToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  function filterRows(){
+    const query = searchInput.value.trim().toLowerCase();
+    const date = dateFilter.value;
+    let visible = 0;
+    rows.forEach(row => {
+      const matchesText = row.dataset.search.toLowerCase().includes(query);
+      const matchesDate = date === 'all' || (date === 'today' && row.dataset.date === localToday);
+      row.style.display = matchesText && matchesDate ? '' : 'none';
+      if(matchesText && matchesDate) visible++;
+    });
+    emptyState.style.display = visible ? 'none' : 'block';
+    document.getElementById('paymentsTable').style.display = visible ? 'table' : 'none';
+  }
+  searchInput.addEventListener('input', filterRows);
+  dateFilter.addEventListener('change', filterRows);
+
+  // Interactive notification dropdown (informational only; no fake payment alerts).
+  const notificationButton = document.getElementById('notificationButton');
+  const notificationPanel = document.getElementById('notificationPanel');
+  const notificationDot = document.getElementById('notificationDot');
+  const dismissNotification = document.getElementById('dismissNotification');
+  notificationButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = notificationPanel.classList.toggle('open');
+    notificationButton.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (event) => {
+    if (!notificationPanel.contains(event.target) && !notificationButton.contains(event.target)) {
+      notificationPanel.classList.remove('open');
+      notificationButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+  dismissNotification.addEventListener('click', () => {
+    notificationDot.style.display = 'none';
+    document.getElementById('notificationMessage').textContent = 'You have no unread notifications.';
+    notificationPanel.classList.remove('open');
+    notificationButton.setAttribute('aria-expanded', 'false');
+  });
+</script>
+</body>
+</html>

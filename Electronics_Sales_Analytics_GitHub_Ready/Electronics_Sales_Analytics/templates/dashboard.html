@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Electronics Sales Analytics</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+    
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+      
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sidebar.css') }}">        
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="dashboard-wrapper">
+
+    {% include 'sidebar.html' %}
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div class="welcome">
+
+                <h1>
+                    Welcome back 👋
+                </h1>
+
+                <p>
+                    Here's what's happening with your electronics sales today.
+                </p>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="dashboardSearch"
+                    placeholder="Search sales..."
+                    autocomplete="off"
+                >
+
+
+                <div class="notification-wrap">
+
+                    <button
+                        class="icon-button"
+                        id="notificationButton"
+                        title="Notifications"
+                        type="button"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+
+
+                    <div
+                        class="notification-menu"
+                        id="notificationMenu"
+                    >
+
+                        <h4>
+                            Notifications
+                        </h4>
+
+                        {% for sale in sales_data[:5] %}
+
+                        <div class="notification-item">
+
+                            <strong>
+                                {{ sale.product_name }}
+                            </strong>
+
+                            —
+                            ₹{{ "{:,.0f}".format(sale.total_amount) }}
+
+                            <br>
+
+                            Sale #{{ sale.sale_id }}
+                            completed on
+                            {{ sale.sale_date }}
+
+                        </div>
+
+                        {% else %}
+
+                        <div class="notification-empty">
+                            No notifications.
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <button
+                        class="profile-button"
+                        onclick="toggleProfile()"
+                    >
+
+                        <div class="avatar">
+                            {{ session.get("username", "U")[0]|upper }}
+                        </div>
+
+                        <span class="profile-name">
+                            {{ session.get("username", "User") }}
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+
+                    <div
+                        class="profile-menu"
+                        id="profileMenu"
+                    >
+
+                        <h4>
+                            {{ session.get("username", "User") }}
+                        </h4>
+
+                        <p>
+                            Logged in user
+                        </p>
+
+                        <a href="#">
+                            <i class="fa-regular fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="#">
+                            <i class="fa-solid fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <a href="{{ url_for('logout') }}">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             STAT CARDS
+        ========================== -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <h4>
+                            Total Revenue
+                        </h4>
+
+                        <h2>
+                            ₹{{ "{:,.2f}".format(total_sales) }}
+                        </h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <h4>
+                            Total Orders
+                        </h4>
+
+                        <h2>
+                            {{ total_orders }}
+                        </h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <h4>
+                            Units Sold
+                        </h4>
+
+                        <h2>
+                            {{ total_quantity }}
+                        </h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div>
+
+                        <h4>
+                            Products
+                        </h4>
+
+                        <h2>
+                            {{ sales_data|map(attribute='product_name')|unique|list|length }}
+                        </h2>
+
+                    </div>
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             CHARTS
+        ========================== -->
+
+        <div class="chart-grid">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Revenue Overview
+                        </h3>
+
+                        <span>
+                            Sales performance by date
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="salesTrendChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Sales by Category
+                        </h3>
+
+                        <span>
+                            Category performance
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="categoryChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             PERFORMANCE
+        ========================== -->
+
+        <div class="lower-grid">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Product Performance
+                        </h3>
+
+                        <span>
+                            Recent product sales
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    {% for sale in sales_data[:5] %}
+
+                    <div
+                        class="product-item searchable-item"
+                        data-search="{{ sale.product_name }} {{ sale.category }} {{ sale.sale_id }}"
+                    >
+
+                        <div class="product-info">
+
+                            <div class="product-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="product-name">
+                                    {{ sale.product_name }}
+                                </div>
+
+                                <div class="product-category">
+                                    {{ sale.category }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="product-price">
+                            ₹{{ "{:,.0f}".format(sale.total_amount) }}
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div style="padding:20px 0;color:#8a94a8;">
+                        No sales data available.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Category Performance
+                        </h3>
+
+                        <span>
+                            Revenue generated
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    {% for item in category_data %}
+
+                    <div
+                        class="category-item searchable-item"
+                        data-search="{{ item.category }}"
+                    >
+
+                        <div class="category-left">
+
+                            <div class="category-icon">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="category-name">
+                                    {{ item.category }}
+                                </div>
+
+                                <div class="category-label">
+                                    Category
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="category-value">
+                            ₹{{ "{:,.0f}".format(item.sales) }}
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div style="padding:20px 0;color:#8a94a8;">
+                        No category data available.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SALES TABLE
+        ========================== -->
+
+        <div class="card table-card" id="sales">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Recent Sales
+                    </h3>
+
+                    <span>
+                        Latest transactions
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Sale ID
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Quantity
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for sale in sales_data %}
+
+                        <tr
+                            class="sales-row"
+                            data-search="{{ sale.sale_id }} {{ sale.sale_date }} {{ sale.product_name }} {{ sale.category }} {{ sale.quantity }} {{ sale.total_amount }}"
+                        >
+
+                            <td>
+                                #{{ sale.sale_id }}
+                            </td>
+
+                            <td>
+                                {{ sale.sale_date }}
+                            </td>
+
+                            <td>
+                                {{ sale.product_name }}
+                            </td>
+
+                            <td>
+                                {{ sale.category }}
+                            </td>
+
+                            <td>
+                                {{ sale.quantity }}
+                            </td>
+
+                            <td class="amount">
+                                ₹{{ "{:,.2f}".format(sale.total_amount) }}
+                            </td>
+
+                            <td>
+                                <span class="badge">
+                                    Completed
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             REPORTS
+        ========================== -->
+
+        <div class="card table-card" id="reports">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h3>
+                        Reports
+                    </h3>
+
+                    <span>
+                        Sales analytics summary
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="reports-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <h4>
+                                Revenue
+                            </h4>
+
+                            <h2>
+                                ₹{{ "{:,.0f}".format(total_sales) }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <h4>
+                                Orders
+                            </h4>
+
+                            <h2>
+                                {{ total_orders }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <h4>
+                                Units
+                            </h4>
+
+                            <h2>
+                                {{ total_quantity }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     DASHBOARD DATA
+========================= -->
+
+<script id="dashboardData" type="application/json">
+
+{
+    "trendLabels":
+        {{ sales_trend | map(attribute='sale_date') | list | tojson }},
+
+    "trendValues":
+        {{ sales_trend | map(attribute='sales') | list | tojson }},
+
+    "categoryLabels":
+        {{ category_data | map(attribute='category') | list | tojson }},
+
+    "categoryValues":
+        {{ category_data | map(attribute='sales') | list | tojson }}
+}
+
+</script>
+
+
+<script>
+
+function toggleProfile() {
+
+    document
+        .getElementById('profileMenu')
+        .classList
+        .toggle('show');
+
+}
+
+
+document.addEventListener(
+    'click',
+    function(event) {
+
+        const profile =
+            document.querySelector('.profile');
+
+        if (
+            profile &&
+            !profile.contains(event.target)
+        ) {
+
+            document
+                .getElementById('profileMenu')
+                .classList
+                .remove('show');
+
+        }
+
+    }
+);
+
+
+const notificationButton =
+    document.getElementById(
+        'notificationButton'
+    );
+
+const notificationMenu =
+    document.getElementById(
+        'notificationMenu'
+    );
+
+
+if (
+    notificationButton &&
+    notificationMenu
+) {
+
+    notificationButton.addEventListener(
+        'click',
+        function(event) {
+
+            event.stopPropagation();
+
+            notificationMenu
+                .classList
+                .toggle('show');
+
+        }
+    );
+
+}
+
+
+document.addEventListener(
+    'click',
+    function(event) {
+
+        if (
+            notificationMenu &&
+            !event.target.closest(
+                '.notification-wrap'
+            )
+        ) {
+
+            notificationMenu
+                .classList
+                .remove('show');
+
+        }
+
+    }
+);
+
+
+const dashboardSearch =
+    document.getElementById(
+        'dashboardSearch'
+    );
+
+
+if (dashboardSearch) {
+
+    dashboardSearch.addEventListener(
+        'input',
+        function() {
+
+            const query =
+                this.value
+                    .trim()
+                    .toLowerCase();
+
+            const items =
+                document.querySelectorAll(
+                    '.searchable-item'
+                );
+
+            const rows =
+                document.querySelectorAll(
+                    '.sales-row'
+                );
+
+
+            items.forEach(
+                item => {
+
+                    item.style.display =
+                        !query ||
+                        (
+                            item.dataset.search || ''
+                        )
+                        .toLowerCase()
+                        .includes(query)
+                        ? ''
+                        : 'none';
+
+                }
+            );
+
+
+            rows.forEach(
+                row => {
+
+                    row.style.display =
+                        !query ||
+                        (
+                            row.dataset.search || ''
+                        )
+                        .toLowerCase()
+                        .includes(query)
+                        ? ''
+                        : 'none';
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+const data =
+    JSON.parse(
+        document
+            .getElementById(
+                'dashboardData'
+            )
+            .textContent
+    );
+
+
+const trendCanvas =
+    document.getElementById(
+        'salesTrendChart'
+    );
+
+
+if (trendCanvas) {
+
+    new Chart(
+        trendCanvas,
+        {
+
+            type: 'line',
+
+            data: {
+
+                labels:
+                    data.trendLabels,
+
+                datasets: [
+
+                    {
+
+                        label: 'Revenue',
+
+                        data:
+                            data.trendValues,
+
+                        borderWidth: 3,
+
+                        tension: .4,
+
+                        fill: true
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+                        beginAtZero: true
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+const categoryCanvas =
+    document.getElementById(
+        'categoryChart'
+    );
+
+
+if (categoryCanvas) {
+
+    new Chart(
+        categoryCanvas,
+        {
+
+            type: 'doughnut',
+
+            data: {
+
+                labels:
+                    data.categoryLabels,
+
+                datasets: [
+
+                    {
+
+                        data:
+                            data.categoryValues,
+
+                        borderWidth: 0
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: 'bottom'
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>
